@@ -293,11 +293,55 @@ namespace MelaFair.Web.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("VendorId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("JobPostingId");
 
                     b.HasIndex("FairId");
 
+                    b.HasIndex("VendorId");
+
                     b.ToTable("JobPostings");
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
+                });
+
+            modelBuilder.Entity("MelaFair.Web.Models.Entities.PasswordResetRequest", b =>
+                {
+                    b.Property<int>("PasswordResetRequestId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("PasswordResetRequestId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("ExpiresAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime?>("UsedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("PasswordResetRequestId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.HasIndex("UserId", "ExpiresAt");
+
+                    b.ToTable("PasswordResetRequests");
 
                     b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
@@ -722,7 +766,25 @@ namespace MelaFair.Web.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("MelaFair.Web.Models.Entities.ApplicationUser", "Vendor")
+                        .WithMany("VendorJobPostings")
+                        .HasForeignKey("VendorId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Fair");
+
+                    b.Navigation("Vendor");
+                });
+
+            modelBuilder.Entity("MelaFair.Web.Models.Entities.PasswordResetRequest", b =>
+                {
+                    b.HasOne("MelaFair.Web.Models.Entities.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("MelaFair.Web.Models.Entities.Stall", b =>
@@ -848,6 +910,8 @@ namespace MelaFair.Web.Migrations
                     b.Navigation("StallBookings");
 
                     b.Navigation("Tickets");
+
+                    b.Navigation("VendorJobPostings");
                 });
 
             modelBuilder.Entity("MelaFair.Web.Models.Entities.Fair", b =>
