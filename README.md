@@ -18,7 +18,7 @@
   <img src="docs/screens/overview.webp" width="1200" alt="MELA home page: &quot;Celebrating Culture with Enterprise Event Concurrency&quot;">
 </p>
 
-**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
+**Contents:** [In 30 seconds](#in-30-seconds) · [How it works](#how-it-works) · [Screenshots](#screenshots) · [Limitations](#limitations) · [Team](#team) · [Full technical documentation](#full-technical-documentation)
 
 ## In 30 seconds
 
@@ -37,6 +37,17 @@ flowchart LR
   D --> DB[("SQL Server 2022<br/>UPDLOCK · triggers")]
   E --> DB
 ```
+
+## Screenshots
+
+Every page, one picture each. Captured from the live site.
+
+<table>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/home.webp" alt="Home"><br><sub><b>Home</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/fairs.webp" alt="Fairs"><br><sub><b>Fairs</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/fair-details.webp" alt="Fair details"><br><sub><b>Fair details</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/browse.webp" alt="Browse fairs (visitors)"><br><sub><b>Browse fairs (visitors)</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/jobs.webp" alt="Job listings"><br><sub><b>Job listings</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/about.webp" alt="About"><br><sub><b>About</b></sub></td></tr>
+<tr><td width="50%" valign="top"><img src="docs/screens/pages/login.webp" alt="Login"><br><sub><b>Login</b></sub></td><td width="50%" valign="top"><img src="docs/screens/pages/stalls.webp" alt="Fair details &amp; stalls"><br><sub><b>Fair details &amp; stalls</b></sub></td></tr>
+</table>
 
 ## Limitations
 
