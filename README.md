@@ -227,7 +227,7 @@ ASP.NET Core reads environment variables (double underscores map to sections); s
 - Capstone for CSE 3224 at Ahsanullah University of Science and Technology, supervised by Dr. Taslim Taher and Nabila Rahman.
 - Open-source packages: ASP.NET Core MVC, Entity Framework Core, Dapper, Tailwind CSS, xUnit; Font Awesome Free icons bundled locally.
 - Original full write-up: [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
-- License: MIT, as stated in the original write-up.
+- License: the original write-up names MIT, but no LICENSE file has been added yet.
 
 ## Team
 
