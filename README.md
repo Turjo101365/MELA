@@ -168,6 +168,12 @@ docker compose up -d --build
 # app http://localhost:5243 · SQL Server localhost:1433 · Adminer http://localhost:8082
 ```
 
+The same image is built by GitHub Actions (`.github/workflows/docker-publish.yml`) on every push and pushed to Docker Hub as `<dockerhub-user>/mela` from `main` and from `v*` tags. It runs as a non-root user in Production mode and needs a SQL Server connection string:
+
+```bash
+docker run -p 8080:8080 -e "ConnectionStrings__DefaultConnection=Server=...;Database=MelaFairDb;User Id=...;Password=...;TrustServerCertificate=True" <dockerhub-user>/mela
+```
+
 Without Docker (needs the .NET 8 SDK and SQL Server 2022):
 
 ```bash

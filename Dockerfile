@@ -24,7 +24,11 @@ COPY --from=build /app/publish .
 COPY MelaFair.Web/Database ./Database
 
 ENV ASPNETCORE_HTTP_PORTS=8080
-ENV ASPNETCORE_ENVIRONMENT=Development
+# Production by default for the published image; docker-compose.yml still runs it as Development.
+ENV ASPNETCORE_ENVIRONMENT=Production
 EXPOSE 8080
+
+# Run as the non-root user that the .NET base image provides.
+USER $APP_UID
 
 ENTRYPOINT ["dotnet", "MelaFair.Web.dll"]
