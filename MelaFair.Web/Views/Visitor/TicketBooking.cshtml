@@ -64,53 +64,7 @@
                 
                 <partial name="_TicketDates" />
 
-                <!-- Step 2: Pass Quantity Selector -->
-                <div class="bg-white rounded-[2rem] border border-[#dce8d8] p-6 sm:p-8 shadow-sm space-y-5">
-                    <div class="border-b border-[#eef3eb] pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-[#2e5d26] text-white text-xs font-black flex items-center justify-center">2</span>
-                            <h2 class="text-base font-bold text-slate-900">Choose Pass Quantity</h2>
-                        </div>
-                        <p class="text-xs text-slate-500 mt-1 pl-8">
-                            Individual &amp; group passes available (1 to 50 passes per order)
-                        </p>
-                    </div>
-
-                    <!-- Counter and quick chips -->
-                    <div class="space-y-4 pt-1">
-                        <div class="flex items-center space-x-4">
-                            <button type="button" onclick="adjustQty(-1)" class="w-11 h-11 rounded-2xl bg-[#eef4ed] hover:bg-[#e2ece0] text-[#1c3c18] font-black text-lg flex items-center justify-center transition shadow-sm">
-                                <i class="fa-solid fa-minus text-xs"></i>
-                            </button>
-                            <input asp-for="Quantity" id="ticketQty" type="number" min="1" max="50" onchange="updateTicketSummary()" 
-                                   class="w-24 text-center py-2.5 rounded-2xl border-2 border-[#dce8d8] font-black text-xl text-[#142a12] focus:border-[#2e5d26] focus:outline-none" />
-                            <button type="button" onclick="adjustQty(1)" class="w-11 h-11 rounded-2xl bg-[#eef4ed] hover:bg-[#e2ece0] text-[#1c3c18] font-black text-lg flex items-center justify-center transition shadow-sm">
-                                <i class="fa-solid fa-plus text-xs"></i>
-                            </button>
-                            <span class="text-xs font-medium text-slate-500">
-                                Pass(es) for you &amp; companions
-                            </span>
-                        </div>
-
-                        <!-- Quick Presets -->
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <span class="text-[11px] text-slate-400 font-bold uppercase tracking-wider mr-1">Quick Select:</span>
-                            <button type="button" onclick="setQty(1)" class="px-3 py-1 rounded-full bg-[#f6f9f4] hover:bg-[#eef4ed] border border-[#dce8d8] text-xs font-bold text-slate-700 transition">
-                                1 Single
-                            </button>
-                            <button type="button" onclick="setQty(2)" class="px-3 py-1 rounded-full bg-[#f6f9f4] hover:bg-[#eef4ed] border border-[#dce8d8] text-xs font-bold text-slate-700 transition">
-                                2 Couple
-                            </button>
-                            <button type="button" onclick="setQty(4)" class="px-3 py-1 rounded-full bg-[#f6f9f4] hover:bg-[#eef4ed] border border-[#dce8d8] text-xs font-bold text-slate-700 transition">
-                                4 Family
-                            </button>
-                            <button type="button" onclick="setQty(10)" class="px-3 py-1 rounded-full bg-[#f6f9f4] hover:bg-[#eef4ed] border border-[#dce8d8] text-xs font-bold text-slate-700 transition">
-                                10 Group
-                            </button>
-                        </div>
-                    </div>
-                    <span asp-validation-for="Quantity" class="text-xs text-rose-500 font-semibold block"></span>
-                </div>
+                <partial name="_TicketQuantity" />
 
                 <!-- Step 3: Inclusions Checklist Card -->
                 <div class="bg-[#f6f9f4] rounded-[2rem] border border-[#dce8d8] p-6 space-y-3">
