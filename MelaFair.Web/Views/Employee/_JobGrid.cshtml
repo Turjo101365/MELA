@@ -1,0 +1,94 @@
+@model IEnumerable<MelaFair.Web.Models.Entities.JobPosting>
+@* The cards of the open jobs. *@
+<!-- 3. Job Openings Grid -->
+@if (Model != null && Model.Any())
+{
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="jobsGrid">
+        @foreach (var job in Model)
+        {
+            var remainingSpots = job.PositionsAvailable - job.PositionsFilled;
+
+            <div class="job-card bg-white rounded-[2rem] border border-[#dce8d8] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-6 sm:p-7 space-y-5 group"
+                 data-title="@job.Title.ToLower()" data-dept="@job.Department.ToLower()" data-fair="@(job.Fair?.Title.ToLower() ?? "")">
+                
+                <div class="space-y-4">
+                    <!-- Top Metadata Badges -->
+                    <div class="flex items-start justify-between gap-3">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#e5efe2] text-[#2e5d26] border border-[#dce8d8]">
+                            <i class="fa-solid fa-briefcase text-[10px]"></i>
+                            <span>@job.Department</span>
+                        </span>
+                        <div class="text-right">
+                            <span class="text-sm font-black text-[#142a12] bg-[#f4f8f3] px-3 py-1 rounded-full border border-[#dce8d8] block">
+                                &#2547;@job.DailyWage.ToString("N0") <span class="text-[10px] text-slate-500 font-normal">/ day</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Role Title & Fair Affiliation -->
+                    <div>
+                        <h2 class="text-lg font-bold text-[#142a12] group-hover:text-[#2e5d26] transition leading-snug">
+                            @job.Title
+                        </h2>
+                        <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-1 font-medium">
+                            <i class="fa-solid fa-landmark text-[#2e5d26]"></i>
+                            <span>@(job.Fair?.Title ?? "Cultural Fair Operations")</span>
+                        </p>
+                    </div>
+
+                    <!-- Description Snippet -->
+                    <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                        @job.Description
+                    </p>
+
+                    <!-- Qualifications & Requirements Card -->
+                    <div class="bg-[#f6f9f4] border border-[#e2ece0] rounded-2xl p-3.5 space-y-1.5 text-xs text-slate-600">
+                        <span class="font-bold text-[#142a12] text-[11px] uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-list-check text-[#2e5d26]"></i>
+                            <span>Key Qualifications</span>
+                        </span>
+                        <p class="line-clamp-2 leading-relaxed text-[11px]">@job.Requirements</p>
+                    </div>
+
+                    <!-- Vacancies & Deadline Metrics -->
+                    <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1 font-semibold border-t border-[#eef3eb]">
+                        <span class="flex items-center gap-1">
+                            <i class="fa-solid fa-user-group text-[#2e5d26]"></i>
+                            <span class="text-[#2e5d26] font-bold">@remainingSpots</span> open spots
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <i class="fa-regular fa-clock text-slate-400"></i>
+                            <span>Deadline: @job.ApplicationDeadline.ToString("MMM dd")</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card Footer CTA -->
+                <div class="pt-2">
+                    <a asp-controller="Employee" asp-action="Apply" asp-route-jobPostingId="@job.JobPostingId" 
+                       class="w-full py-3 px-5 rounded-full bg-[#2e5d26] hover:bg-[#1c3c18] text-white font-bold text-xs shadow-md transition-all hover:scale-[1.02] flex items-center justify-center gap-2 group/btn">
+                        <i class="fa-solid fa-paper-plane text-amber-300"></i>
+                        <span>Apply for Position</span>
+                        <i class="fa-solid fa-arrow-right text-[10px] group-hover/btn:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="bg-white rounded-[2rem] border border-[#dce8d8] p-12 text-center space-y-4 shadow-sm max-w-lg mx-auto">
+        <div class="w-16 h-16 rounded-full bg-[#eef4ed] text-[#2e5d26] mx-auto flex items-center justify-center text-2xl font-bold">
+            <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900">No Open Job Postings</h3>
+        <p class="text-xs text-slate-500 leading-relaxed">
+            There are currently no staff recruitment openings posted. Check back closer to the festival dates or contact our coordination desk.
+        </p>
+        <a asp-controller="Home" asp-action="Index" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#2e5d26] hover:bg-[#1c3c18] text-white text-xs font-bold transition">
+            Return to Home
+        </a>
+    </div>
+}
