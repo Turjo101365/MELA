@@ -1,0 +1,59 @@
+@model MelaFair.Web.Models.ViewModels.TicketPurchaseViewModel
+@* The payment methods to choose from. *@
+<!-- Payment Methods Badges (Selectable) -->
+<div class="space-y-2 text-center">
+    <div class="flex items-center justify-between text-[11px]">
+        <span class="font-bold uppercase tracking-wider text-slate-400">Select Payment Mode</span>
+        <span id="activePaymentLabel" class="text-pink-700 bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200 text-[10px] font-bold inline-flex items-center gap-1">
+            <i class="fa-solid fa-circle-check text-pink-600 text-[9px]"></i>
+            <span id="activePaymentMethodText">bKash Selected</span>
+        </span>
+    </div>
+    
+    <div class="grid grid-cols-4 gap-2" id="paymentMethodsGrid">
+        <!-- bKash -->
+        <button type="button" 
+                data-method="bKash"
+                onclick="selectPaymentMode('bKash')"
+                class="payment-mode-btn group py-2.5 px-1.5 rounded-xl border text-center transition-all duration-200 select-none focus:outline-none flex flex-col items-center justify-center gap-1 bg-pink-50 text-pink-700 border-pink-300 ring-2 ring-pink-500/40 shadow-xs scale-[1.02]">
+            <span class="w-6 h-6 rounded-lg bg-pink-100/80 group-hover:bg-pink-100 flex items-center justify-center text-pink-700 transition">
+                <i class="fa-solid fa-mobile-screen-button text-[11px]"></i>
+            </span>
+            <span class="text-[10px] font-black tracking-tight">bKash</span>
+        </button>
+
+        <!-- Nagad -->
+        <button type="button" 
+                data-method="Nagad"
+                onclick="selectPaymentMode('Nagad')"
+                class="payment-mode-btn group py-2.5 px-1.5 rounded-xl border text-center transition-all duration-200 select-none focus:outline-none flex flex-col items-center justify-center gap-1 bg-white text-orange-700 border-orange-200 hover:bg-orange-50/60 opacity-70">
+            <span class="w-6 h-6 rounded-lg bg-orange-100/80 group-hover:bg-orange-100 flex items-center justify-center text-orange-700 transition">
+                <i class="fa-solid fa-money-bill-wave text-[11px]"></i>
+            </span>
+            <span class="text-[10px] font-black tracking-tight">Nagad</span>
+        </button>
+
+        <!-- Rocket -->
+        <button type="button" 
+                data-method="Rocket"
+                onclick="selectPaymentMode('Rocket')"
+                class="payment-mode-btn group py-2.5 px-1.5 rounded-xl border text-center transition-all duration-200 select-none focus:outline-none flex flex-col items-center justify-center gap-1 bg-white text-purple-700 border-purple-200 hover:bg-purple-50/60 opacity-70">
+            <span class="w-6 h-6 rounded-lg bg-purple-100/80 group-hover:bg-purple-100 flex items-center justify-center text-purple-700 transition">
+                <i class="fa-solid fa-bolt text-[11px]"></i>
+            </span>
+            <span class="text-[10px] font-black tracking-tight">Rocket</span>
+        </button>
+
+        <!-- Visa / Master -->
+        <button type="button" 
+                data-method="Visa / Master"
+                onclick="selectPaymentMode('Visa / Master')"
+                class="payment-mode-btn group py-2.5 px-1.5 rounded-xl border text-center transition-all duration-200 select-none focus:outline-none flex flex-col items-center justify-center gap-1 bg-white text-blue-700 border-blue-200 hover:bg-blue-50/60 opacity-70">
+            <span class="w-6 h-6 rounded-lg bg-blue-100/80 group-hover:bg-blue-100 flex items-center justify-center text-blue-700 transition">
+                <i class="fa-solid fa-credit-card text-[11px]"></i>
+            </span>
+            <span class="text-[10px] font-black tracking-tight leading-tight">Card</span>
+        </button>
+    </div>
+    <span asp-validation-for="PaymentMethod" class="text-xs text-rose-500 font-semibold block text-left"></span>
+</div>
