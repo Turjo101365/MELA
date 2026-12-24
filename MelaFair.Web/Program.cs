@@ -76,6 +76,7 @@ builder.Services.AddScoped<FairService>();
 builder.Services.AddScoped<StallBookingService>();
 builder.Services.AddScoped<TicketService>();
 builder.Services.AddScoped<RecruitmentService>();
+builder.Services.AddScoped<AdminPassReport>();
 builder.Services.AddScoped<AdminStallReport>();
 
 var app = builder.Build();
