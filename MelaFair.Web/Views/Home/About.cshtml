@@ -53,61 +53,7 @@
 
     <partial name="_AboutCapabilities" />
 
-    <!-- 5. Technology Stack & Architectural Integrity Card -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 border border-[#dce8d8] shadow-sm space-y-6">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#e2ece0]">
-                <div>
-                    <span class="text-xs font-black uppercase tracking-widest text-[#4e8740] bg-[#e5efe2] px-3.5 py-1 rounded-full">
-                        Technical Architecture
-                    </span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mt-2">
-                        Engineered for High Concurrency &amp; Reliability
-                    </h2>
-                </div>
-                <div class="flex items-center gap-2">
-                    <span class="px-3 py-1.5 rounded-full bg-slate-900 text-amber-300 font-mono text-xs font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-database"></i>
-                        <span>SQL Server 2022</span>
-                    </span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-700">
-                
-                <div class="space-y-2 p-4 bg-[#f6f9f4] rounded-2xl border border-[#e2ece0]">
-                    <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                        <i class="fa-solid fa-layer-group text-[#2e5d26]"></i>
-                        <span>ASP.NET Core 8 MVC</span>
-                    </div>
-                    <p class="text-slate-600 leading-relaxed">
-                        Clean Model-View-Controller architecture with dependency injection, asynchronous service pattern, custom view models, and cookie-based identity authentication.
-                    </p>
-                </div>
-
-                <div class="space-y-2 p-4 bg-[#f6f9f4] rounded-2xl border border-[#e2ece0]">
-                    <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                        <i class="fa-solid fa-lock text-[#2e5d26]"></i>
-                        <span>Race-Condition Lock Protection</span>
-                    </div>
-                    <p class="text-slate-600 leading-relaxed">
-                        High-concurrency stall reservations backed by SQL Server transaction hints (`UPDLOCK`, `ROWLOCK`) preventing race conditions during simultaneous vendor checkouts.
-                    </p>
-                </div>
-
-                <div class="space-y-2 p-4 bg-[#f6f9f4] rounded-2xl border border-[#e2ece0]">
-                    <div class="flex items-center gap-2 font-bold text-slate-900 text-sm">
-                        <i class="fa-solid fa-palette text-[#2e5d26]"></i>
-                        <span>Tailwind CSS &amp; Fluid Design</span>
-                    </div>
-                    <p class="text-slate-600 leading-relaxed">
-                        Custom `poulls` green color palette, Plus Jakarta Sans typography, responsive layout breakpoints, glassmorphism cards, and interactive modal drawers.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-    </div>
+    <partial name="_AboutTechnology" />
 
     <!-- 6. Call To Action Footer Card -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
