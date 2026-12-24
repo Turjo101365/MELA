@@ -1,0 +1,61 @@
+@* The frequently asked questions. *@
+<!-- 4. Frequently Asked Questions (Accordion) -->
+<div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 border border-[#dce8d8] shadow-sm space-y-6">
+        <div class="max-w-2xl space-y-2">
+            <span class="text-xs font-bold text-[#2e5d26] uppercase tracking-wider bg-[#e5efe2] px-3 py-1 rounded-full">
+                Self-Service Support
+            </span>
+            <h3 class="text-2xl font-black text-slate-900">Frequently Asked Questions</h3>
+            <p class="text-xs text-slate-500">Quick answers to common festival and administrative inquiries.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+            
+            <!-- FAQ 1 -->
+            <div class="bg-[#f6f9f4] rounded-2xl p-5 border border-[#e2ece0] space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-[#2e5d26]"></i>
+                    <span>How soon do I receive my admission pass?</span>
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed pl-6">
+                    Immediately upon checkout completion. Your digital pass with encrypted QR code and barcode is instantly placed in your "My Digital Passes" vault and ready for turnstile scanning.
+                </p>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-[#f6f9f4] rounded-2xl p-5 border border-[#e2ece0] space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-[#2e5d26]"></i>
+                    <span>How is vendor stall double-booking prevented?</span>
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed pl-6">
+                    Our backend leverages SQL Server transaction row-level locks (<code class="font-mono text-[#2e5d26]">UPDLOCK, ROWLOCK</code>). The moment a vendor books a stall, it is locked against simultaneous transactions.
+                </p>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-[#f6f9f4] rounded-2xl p-5 border border-[#e2ece0] space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-[#2e5d26]"></i>
+                    <span>When will I hear back about my staff application?</span>
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed pl-6">
+                    Applications are screened daily. Shortlisted candidates receive phone confirmation and schedule notification within 48 to 72 hours of submission.
+                </p>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-[#f6f9f4] rounded-2xl p-5 border border-[#e2ece0] space-y-2">
+                <h4 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-[#2e5d26]"></i>
+                    <span>Is there emergency security on the fairgrounds?</span>
+                </h4>
+                <p class="text-xs text-slate-600 leading-relaxed pl-6">
+                    Yes, a dedicated Police Control Room and certified Red Crescent medical aid post operate inside the festival grounds throughout all open hours.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
