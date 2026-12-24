@@ -6,78 +6,7 @@
 <div class="space-y-8">
     <partial name="_DashboardHero" />
 
-    <!-- 4 Key Performance Indicator (KPI) Metric Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Total Leased Stalls -->
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition space-y-3 group">
-            <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-xs font-bold uppercase tracking-wider">Total Leased Stalls</span>
-                <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                    🎪
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-black text-slate-900">@Model.TotalStallsLeased</span>
-                <span class="text-xs font-semibold text-emerald-600">Active Units</span>
-            </div>
-            <div class="text-[11px] text-slate-500 flex items-center gap-1.5 pt-1 border-t border-slate-100">
-                <i class="fa-solid fa-shield-halved text-emerald-500"></i>
-                <span>Row-locked concurrency safe</span>
-            </div>
-        </div>
-
-        <!-- Total Capital Invested -->
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition space-y-3 group">
-            <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-xs font-bold uppercase tracking-wider">Total Investment</span>
-                <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                    💰
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-black text-slate-900">$@Model.TotalAmountInvested.ToString("N2")</span>
-            </div>
-            <div class="text-[11px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100">
-                <span>Avg Rate / Stall:</span>
-                <span class="font-bold text-slate-800">$@Model.AverageStallRate.ToString("N0")</span>
-            </div>
-        </div>
-
-        <!-- Active & Upcoming Fairs -->
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition space-y-3 group">
-            <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-xs font-bold uppercase tracking-wider">Participating Fairs</span>
-                <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                    🏛️
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-3xl font-black text-slate-900">@Model.ActiveFairsCount</span>
-                <span class="text-xs font-semibold text-blue-600">Events</span>
-            </div>
-            <div class="text-[11px] text-slate-500 flex items-center gap-1.5 pt-1 border-t border-slate-100">
-                <i class="fa-solid fa-calendar-check text-blue-500"></i>
-                <span>@Model.UpcomingFairsCount Scheduled Upcoming</span>
-            </div>
-        </div>
-
-        <!-- Operational Status -->
-        <div class="bg-white rounded-3xl border border-slate-200/80 p-5 shadow-sm hover:shadow-md transition space-y-3 group">
-            <div class="flex items-center justify-between">
-                <span class="text-slate-500 text-xs font-bold uppercase tracking-wider">Trade Status</span>
-                <div class="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg group-hover:scale-110 transition-transform">
-                    📜
-                </div>
-            </div>
-            <div class="flex items-baseline gap-2">
-                <span class="text-2xl font-black text-emerald-600">Verified</span>
-            </div>
-            <div class="text-[11px] text-slate-500 flex items-center gap-1.5 pt-1 border-t border-slate-100">
-                <i class="fa-solid fa-circle-check text-emerald-500"></i>
-                <span>Commercial Permits Active</span>
-            </div>
-        </div>
-    </div>
+    <partial name="_DashboardNumbers" />
 
     <!-- Spotlight: Next Nearest Upcoming Festival with Live Countdown -->
     @if (Model.NextUpcomingBooking != null)
