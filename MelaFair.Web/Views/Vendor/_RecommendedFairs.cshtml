@@ -1,0 +1,57 @@
+@model MelaFair.Web.Models.ViewModels.VendorDashboardViewModel
+@* The fairs that still have free stalls. *@
+<!-- Recommended Active Cultural Fairs Section -->
+<div class="space-y-4">
+    <div class="flex items-center justify-between">
+        <div>
+            <h3 class="text-lg font-bold text-slate-900">Recommended Festivals for Exhibition</h3>
+            <p class="text-xs text-slate-500">High-traffic upcoming fairs with open commercial stalls</p>
+        </div>
+        <a asp-controller="Vendor" asp-action="Marketplace" class="text-xs font-bold text-emerald-700 hover:text-emerald-800">
+            Browse Full Marketplace &rarr;
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        @foreach (var fair in Model.RecommendedFairs)
+        {
+            <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition">
+                <div>
+                    <div class="h-36 w-full bg-slate-200 relative overflow-hidden">
+                        @if (!string.IsNullOrWhiteSpace(fair.BannerImageUrl))
+                        {
+                            <img src="@fair.BannerImageUrl" alt="@fair.Title" class="w-full h-full object-cover" />
+                        }
+                        else
+                        {
+                            <div class="w-full h-full bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white text-3xl font-bold">
+                                🎪
+                            </div>
+                        }
+                        <div class="absolute top-2.5 right-2.5 bg-slate-900/85 backdrop-blur-md text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                            @fair.AvailableStalls Stalls Open
+                        </div>
+                    </div>
+
+                    <div class="p-5 space-y-2">
+                        <h4 class="text-sm font-bold text-slate-900 leading-snug">@fair.Title</h4>
+                        <p class="text-xs text-slate-500 flex items-center gap-1">
+                            <i class="fa-solid fa-location-dot text-slate-400"></i>
+                            <span>@fair.Location</span>
+                        </p>
+                        <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100">
+                            <span class="text-slate-500">Base Lease Rate:</span>
+                            <span class="font-black text-slate-900">$@fair.BaseStallPrice.ToString("N0")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-5 pt-0">
+                    <a asp-controller="Vendor" asp-action="StallBooking" asp-route-fairId="@fair.FairId" class="block text-center w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition">
+                        Book Stalls &rarr;
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>
