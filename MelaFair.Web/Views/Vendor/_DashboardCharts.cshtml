@@ -1,0 +1,107 @@
+@* The script that draws the charts of the vendor dashboard. *@
+@model MelaFair.Web.Models.ViewModels.VendorDashboardViewModel
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // 1. Live Countdown Timer
+        const countdownEl = document.getElementById('countdownContainer');
+        if (countdownEl) {
+            const targetDate = new Date(countdownEl.dataset.target).getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    document.getElementById('timerDays').innerText = "00";
+                    document.getElementById('timerHours').innerText = "00";
+                    document.getElementById('timerMinutes').innerText = "00";
+                    document.getElementById('timerSeconds').innerText = "00";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('timerDays').innerText = days.toString().padStart(2, '0');
+                document.getElementById('timerHours').innerText = hours.toString().padStart(2, '0');
+                document.getElementById('timerMinutes').innerText = minutes.toString().padStart(2, '0');
+                document.getElementById('timerSeconds').innerText = seconds.toString().padStart(2, '0');
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        // 2. Spending by Fair Chart (Bar)
+        const spendingCtx = document.getElementById('spendingChart');
+        if (spendingCtx) {
+            const spendingData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SpendingByFair));
+            const labels = Object.keys(spendingData);
+            const values = Object.values(spendingData);
+
+            new Chart(spendingCtx, {
+                type: 'bar',
+                data: {
+                    labels: labels.length > 0 ? labels : ['No Data'],
+                    datasets: [{
+                        label: 'Amount Invested ($)',
+                        data: values.length > 0 ? values : [0],
+                        backgroundColor: '#10b981',
+                        borderRadius: 8,
+                        barThickness: 32
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) { return '$' + value; }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 3. Category Distribution Chart (Doughnut)
+        const categoryCtx = document.getElementById('categoryChart');
+        if (categoryCtx) {
+            const categoryData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.CategoryDistribution));
+            const catLabels = Object.keys(categoryData);
+            const catValues = Object.values(categoryData);
+
+            new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: catLabels.length > 0 ? catLabels : ['General'],
+                    datasets: [{
+                        data: catValues.length > 0 ? catValues : [1],
+                        backgroundColor: ['#10b981', '#06b6d4', '#f59e0b', '#8b5cf6', '#ec4899', '#f97316', '#64748b'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { boxWidth: 12, font: { size: 10 } }
+                        }
+                    },
+                    cutout: '70%'
+                }
+            });
+        }
+    });
+</script>
