@@ -12,67 +12,7 @@
 
 <div class="space-y-10">
 
-    <!-- 1. Premium Hero Header -->
-    <div class="relative rounded-[2.5rem] p-8 sm:p-12 lg:p-14 text-white shadow-xl overflow-hidden"
-         style="background: linear-gradient(135deg, #142a12 0%, #244f21 55%, #3d7034 100%);">
-        
-        <!-- Ambient decorative shapes -->
-        <div class="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute right-1/4 -bottom-20 w-72 h-72 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
-
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div class="max-w-2xl space-y-4">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold tracking-wide text-[#dbead7] shadow-sm">
-                    <i class="fa-solid fa-ticket-simple text-amber-300"></i>
-                    <span>Official MELA Visitor &amp; Admission Portal</span>
-                </div>
-                
-                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-                    Cultural Fair Entry Passes &amp; Tickets
-                </h1>
-
-                <p class="text-[#d0e5cc] text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl">
-                    Experience Bangladesh's vibrant heritage with verified admission passes. Instant digital e-tickets, guaranteed capacity allocation, and zero-wait QR turnstile entry.
-                </p>
-
-                <!-- Key Trust Highlights -->
-                <div class="flex flex-wrap items-center gap-4 pt-1 text-xs text-[#e1f0de]">
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-check text-emerald-400"></i> Instant QR E-Ticket
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-users text-emerald-400"></i> Group Passes Up to 50
-                    </span>
-                    <span class="flex items-center gap-1.5">
-                        <i class="fa-solid fa-shield-halved text-emerald-400"></i> Zero Overselling Safe
-                    </span>
-                </div>
-            </div>
-
-            <!-- Quick Action / My Passes Card -->
-            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 border border-white/20 shadow-lg text-center max-w-sm w-full space-y-4 self-start lg:self-auto">
-                <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center text-xl font-black mx-auto shadow-md">
-                    <i class="fa-solid fa-qrcode"></i>
-                </div>
-                <div>
-                    <h3 class="text-base font-bold text-white">Already Have a Pass?</h3>
-                    <p class="text-xs text-[#d0e5cc] mt-1">Access your purchased QR e-tickets and gate barcodes anytime.</p>
-                </div>
-                @if (User.IsInRole(RoleConstants.Visitor))
-                {
-                    <a asp-controller="Visitor" asp-action="MyTickets" class="block w-full py-3 px-5 rounded-full bg-white hover:bg-slate-100 text-[#1c3c18] font-bold text-xs shadow-md transition-all hover:scale-105">
-                        <i class="fa-solid fa-ticket mr-1.5"></i> Open My Passes Vault
-                    </a>
-                }
-                else
-                {
-                    <a asp-controller="Account" asp-action="Login" class="block w-full py-3 px-5 rounded-full bg-white hover:bg-slate-100 text-[#1c3c18] font-bold text-xs shadow-md transition-all hover:scale-105">
-                        <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Sign In to View Passes
-                    </a>
-                }
-            </div>
-        </div>
-    </div>
+    <partial name="_BrowseFairsHero" />
 
     <!-- 2. Search & Filters Bar -->
     <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#dce8d8] shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
