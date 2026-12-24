@@ -8,53 +8,7 @@
 <!-- Main About Page Container -->
 <div class="-mx-3 sm:-mx-6 lg:-mx-10 -mt-2 sm:-mt-3 space-y-12">
 
-    <!-- 1. Hero Banner with Cultural Gradient & Curved Divider -->
-    <div class="relative text-white overflow-hidden pt-12 pb-20 sm:pb-24 px-6 sm:px-12 text-center"
-         style="background: linear-gradient(135deg, rgba(18, 36, 16, 0.94) 0%, rgba(32, 65, 27, 0.88) 55%, rgba(46, 93, 38, 0.82) 100%), url('https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;">
-        
-        <div class="max-w-3xl mx-auto space-y-5 relative z-10">
-            <!-- Pill Badge -->
-            <div>
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold tracking-wide text-[#e5efe2] shadow-sm">
-                    <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-                    <span>Next-Gen Enterprise Event Core</span>
-                </span>
-            </div>
-
-            <!-- Main Title -->
-            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight drop-shadow-md leading-tight">
-                Digitizing Cultural Fairs &amp; Community Events
-            </h1>
-
-            <!-- Subtitle -->
-            <p class="text-[#d0e5cc] text-xs sm:text-sm lg:text-base max-w-2xl mx-auto leading-relaxed font-normal">
-                MELA is an enterprise-grade event management platform built with ASP.NET Core MVC (C#) and SQL Server. We bridge tradition and modern technology to deliver race-condition-safe stall leasing, digital ticketing, and event recruitment across Bangladesh.
-            </p>
-
-            <!-- CTA Buttons -->
-            <div class="flex flex-wrap items-center justify-center gap-3 pt-3">
-                <a asp-controller="Fair" asp-action="Index" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2e5d26] hover:bg-[#23491f] text-white text-xs sm:text-sm font-bold shadow-lg transition-all hover:scale-105 active:scale-95" aria-label="Explore Active Cultural Fairs">
-                    <i class="fa-solid fa-compass"></i>
-                    <span>Explore Fairs</span>
-                </a>
-                <a asp-controller="Vendor" asp-action="Marketplace" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 text-white text-xs sm:text-sm font-bold shadow-md transition-all hover:scale-105 active:scale-95" aria-label="Browse Stall Marketplace">
-                    <i class="fa-solid fa-store"></i>
-                    <span>Stall Marketplace</span>
-                </a>
-                <a asp-controller="Home" asp-action="Contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-black shadow-md transition-all hover:scale-105 active:scale-95" aria-label="Contact Secretariat Desk">
-                    <i class="fa-solid fa-headset"></i>
-                    <span>Get in Touch</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Wave SVG Curve Divider -->
-        <div class="absolute -bottom-1 left-0 right-0 w-full overflow-hidden leading-none z-10 pointer-events-none">
-            <svg class="relative block w-full h-10 sm:h-16 text-[#eef3eb]" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="currentColor">
-                <path d="M0,0 C150,90 350,-40 500,60 C650,160 900,10 1200,40 L1200,120 L0,120 Z"></path>
-            </svg>
-        </div>
-    </div>
+    <partial name="_AboutHero" />
 
     <!-- 2. Live Performance & Scale Statistics Grid -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
