@@ -78,6 +78,9 @@ public class PasswordResetService : IPasswordResetService
         var result = await _userManager.ResetPasswordAsync(request.User, identityToken, newPassword);
         if (!result.Succeeded) return result;
 
+        // The owner proved who they are, so wrong passwords from before no longer count.
+        await _userManager.SetLockoutEndDateAsync(request.User, null);
+        await _userManager.ResetAccessFailedCountAsync(request.User);
         await _context.SaveChangesAsync();
         await transaction.CommitAsync();
         return result;
