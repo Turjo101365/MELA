@@ -1,9 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 using MelaFair.Core.Constants;
 using MelaFair.Core.Enums;
-using MelaFair.Web.Data;
 using MelaFair.Web.Models.ViewModels;
 using MelaFair.Web.Services;
 
@@ -16,29 +14,29 @@ namespace MelaFair.Web.Controllers;
 public class AdminController : Controller
 {
     private readonly FairService _fairService;
-    private readonly ApplicationDbContext _dbContext;
     private readonly StallBookingService _stallBookingService;
     private readonly RecruitmentService _recruitmentService;
     private readonly AdminStallReport _stallReport;
     private readonly AdminPassReport _passReport;
     private readonly AdminStaffReport _staffReport;
+    private readonly AdminApplicationReview _applicationReview;
 
     public AdminController(
         FairService fairService,
-        ApplicationDbContext dbContext,
         StallBookingService stallBookingService,
         RecruitmentService recruitmentService,
         AdminStallReport adminStallReport,
         AdminPassReport adminPassReport,
-        AdminStaffReport adminStaffReport)
+        AdminStaffReport adminStaffReport,
+        AdminApplicationReview adminApplicationReview)
     {
         _fairService = fairService;
-        _dbContext = dbContext;
         _stallBookingService = stallBookingService;
         _recruitmentService = recruitmentService;
         _stallReport = adminStallReport;
         _passReport = adminPassReport;
         _staffReport = adminStaffReport;
+        _applicationReview = adminApplicationReview;
     }
 
     [HttpGet]
@@ -150,42 +148,8 @@ public class AdminController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ReviewJobApplication(int applicationId, ApplicationStatus status, int? fairId = null)
     {
-        var application = await _dbContext.JobApplications
-            .Include(a => a.JobPosting)
-            .FirstOrDefaultAsync(a => a.JobApplicationId == applicationId);
-
-        if (application == null)
-        {
-            TempData["ErrorMessage"] = "Job application not found.";
-            return RedirectToAction(nameof(StaffJobs), new { fairId });
-        }
-
-        if (status != ApplicationStatus.Accepted && status != ApplicationStatus.Rejected)
-        {
-            TempData["ErrorMessage"] = "Please select a valid status (Accepted or Rejected).";
-            return RedirectToAction(nameof(StaffJobs), new { fairId });
-        }
-
-        if (status == ApplicationStatus.Accepted && application.JobPosting.PositionsFilled >= application.JobPosting.PositionsAvailable)
-        {
-            TempData["ErrorMessage"] = "All positions have already been filled for this job role.";
-            return RedirectToAction(nameof(StaffJobs), new { fairId });
-        }
-
-        var previousStatus = application.Status;
-        application.Status = status;
-
-        if (status == ApplicationStatus.Accepted && previousStatus != ApplicationStatus.Accepted)
-        {
-            application.JobPosting.PositionsFilled++;
-        }
-        else if (status == ApplicationStatus.Rejected && previousStatus == ApplicationStatus.Accepted)
-        {
-            application.JobPosting.PositionsFilled = Math.Max(0, application.JobPosting.PositionsFilled - 1);
-        }
-
-        await _dbContext.SaveChangesAsync();
-        TempData["SuccessMessage"] = $"Application #{applicationId} for '{application.JobPosting.Title}' has been marked as {status}.";
+        var (success, message) = await _applicationReview.ReviewAsync(applicationId, status);
+        TempData[success ? "SuccessMessage" : "ErrorMessage"] = message;
         return RedirectToAction(nameof(StaffJobs), new { fairId });
     }
 }
