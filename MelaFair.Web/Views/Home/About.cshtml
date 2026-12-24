@@ -49,71 +49,7 @@
         </div>
     </div>
 
-    <!-- 3. Purpose & Mission Grid -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="bg-[#f6f9f3] rounded-[2.5rem] p-6 sm:p-10 lg:p-14 border border-[#dce8d8] shadow-sm">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                
-                <!-- Left: Cultural Fair Showcase Card -->
-                <div class="lg:col-span-5 relative">
-                    <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-white group relative">
-                        <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" 
-                             alt="Traditional Mela Gathering" 
-                             class="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500" />
-                        
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                            <span class="text-[10px] font-black uppercase tracking-wider bg-emerald-600/90 text-white px-2.5 py-1 rounded-full w-max mb-1">
-                                Cultural Heritage
-                            </span>
-                            <h3 class="text-lg font-bold">Connecting Tradition with High Tech</h3>
-                            <p class="text-xs text-slate-200">Preserving community festivals through modern digital access.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Purpose & Vision Text -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div>
-                        <span class="text-xs font-black uppercase tracking-widest text-[#4e8740] bg-[#e5efe2] px-3.5 py-1 rounded-full">
-                            Our Mission &amp; Purpose
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight mt-3">
-                            Building a Unified Ecosystem for Cultural Fairs
-                        </h2>
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Traditional fairs (Melas) such as Boishakhi Mela, Folk Expos, and Artisan Exhibitions are central to Bangladeshi heritage. However, legacy event organization faces major hurdles: double-booked vendor stalls, gate congestion, lack of real-time ticketing analytics, and informal staff recruitment.
-                    </p>
-
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        <strong>MELA</strong> was engineered to solve these challenges. By combining ASP.NET Core MVC with SQL Server ACID transactions, MELA ensures synchronized stall reservations, hassle-free visitor pass management, and automated staff hiring desk for event organizers and small businesses.
-                    </p>
-
-                    <!-- Key Pillars List -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                        <div class="flex items-center gap-3 p-3 bg-white rounded-2xl border border-[#e2ece0] shadow-2xs">
-                            <i class="fa-solid fa-circle-check text-[#2e5d26] text-base shrink-0"></i>
-                            <span class="text-xs font-bold text-slate-800">Zero Double-Booking Guarantee</span>
-                        </div>
-                        <div class="flex items-center gap-3 p-3 bg-white rounded-2xl border border-[#e2ece0] shadow-2xs">
-                            <i class="fa-solid fa-circle-check text-[#2e5d26] text-base shrink-0"></i>
-                            <span class="text-xs font-bold text-slate-800">Instant Digital Entry Passes</span>
-                        </div>
-                        <div class="flex items-center gap-3 p-3 bg-white rounded-2xl border border-[#e2ece0] shadow-2xs">
-                            <i class="fa-solid fa-circle-check text-[#2e5d26] text-base shrink-0"></i>
-                            <span class="text-xs font-bold text-slate-800">Vendor Stall Marketplace</span>
-                        </div>
-                        <div class="flex items-center gap-3 p-3 bg-white rounded-2xl border border-[#e2ece0] shadow-2xs">
-                            <i class="fa-solid fa-circle-check text-[#2e5d26] text-base shrink-0"></i>
-                            <span class="text-xs font-bold text-slate-800">Event Staff Recruitment Desk</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
+    <partial name="_AboutPurpose" />
 
     <!-- 4. Platform Capabilities Grid -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
