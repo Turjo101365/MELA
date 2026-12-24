@@ -14,6 +14,8 @@ namespace MelaFair.Web.Controllers;
 /// </summary>
 public class AccountController : Controller
 {
+    public const string LockedOutMessage = "Too many wrong passwords. Please wait a few minutes and try again.";
+
     private readonly SignInManager<ApplicationUser> _signInManager;
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly RoleManager<IdentityRole> _roleManager;
@@ -75,7 +77,13 @@ public class AccountController : Controller
         }
 
         // Verify password
-        var passwordCheck = await _signInManager.CheckPasswordSignInAsync(user, model.Password, lockoutOnFailure: false);
+        var passwordCheck = await _signInManager.CheckPasswordSignInAsync(user, model.Password, lockoutOnFailure: true);
+        if (passwordCheck.IsLockedOut)
+        {
+            ModelState.AddModelError(string.Empty, LockedOutMessage);
+            return View(model);
+        }
+
         if (!passwordCheck.Succeeded)
         {
             ModelState.AddModelError(string.Empty, "Invalid password. Please check your credentials and try again.");
@@ -295,7 +303,7 @@ public class AccountController : Controller
             return View();
         }
 
-        var result = await _signInManager.PasswordSignInAsync(user.UserName!, password, isPersistent: false, lockoutOnFailure: false);
+        var result = await _signInManager.PasswordSignInAsync(user.UserName!, password, isPersistent: false, lockoutOnFailure: true);
         if (result.Succeeded)
         {
             user.LastLoginAt = DateTime.UtcNow;
@@ -305,7 +313,7 @@ public class AccountController : Controller
             return RedirectToAction("Dashboard", "Admin");
         }
 
-        ViewBag.ErrorMessage = "Invalid password. Access denied.";
+        ViewBag.ErrorMessage = result.IsLockedOut ? LockedOutMessage : "Invalid password. Access denied.";
         return View();
     }
 
