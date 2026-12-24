@@ -1,0 +1,55 @@
+@model MelaFair.Web.Models.ViewModels.TicketPurchaseViewModel
+@* The first step of a ticket: the day of the visit. *@
+<!-- Step 1: Operating Date Selection -->
+<div class="bg-white rounded-[2rem] border border-[#dce8d8] p-6 sm:p-8 shadow-sm space-y-5">
+    <div class="border-b border-[#eef3eb] pb-3">
+        <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#2e5d26] text-white text-xs font-black flex items-center justify-center">1</span>
+            <h2 class="text-base font-bold text-slate-900">Select Your Festival Visit Date</h2>
+        </div>
+        <p class="text-xs text-slate-500 mt-1 pl-8">
+            Choose an operating day with available admission capacity
+        </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+        @foreach (var day in Model.AvailableDays)
+        {
+            var pctLeft = day.DailyCapacity > 0 ? (int)Math.Round((double)day.RemainingCapacity / day.DailyCapacity * 100) : 0;
+
+            if (day.IsSoldOut)
+            {
+                <div class="border border-slate-200 bg-slate-50/80 rounded-2xl p-4 opacity-50 cursor-not-allowed select-none">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-bold text-slate-400">@day.Date.ToString("ddd, MMM dd")</span>
+                        <span class="text-[10px] font-bold text-rose-600 uppercase bg-rose-50 px-2 py-0.5 rounded-full">Sold Out</span>
+                    </div>
+                    <div class="text-[11px] text-slate-400">All @day.DailyCapacity slots filled</div>
+                </div>
+            }
+            else
+            {
+                <label class="day-card-label border-2 border-[#dce8d8] hover:border-[#2e5d26] rounded-2xl p-4 cursor-pointer select-none transition-all has-[:checked]:border-[#2e5d26] has-[:checked]:bg-[#f4f8f3] has-[:checked]:shadow-md block">
+                    <input type="radio" asp-for="FairDayId" value="@day.FairDayId" class="sr-only day-radio" 
+                           data-date="@day.Date.ToString("dddd, MMM dd, yyyy")" 
+                           data-remaining="@day.RemainingCapacity" 
+                           onchange="updateTicketSummary()" />
+                    <div class="flex justify-between items-center mb-1.5">
+                        <span class="text-xs font-black text-slate-900">@day.Date.ToString("ddd, MMM dd")</span>
+                        <span class="text-[10px] font-bold text-[#2e5d26] bg-[#e5efe2] px-2.5 py-0.5 rounded-full">
+                            @day.RemainingCapacity Available
+                        </span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-1.5 overflow-hidden my-2">
+                        <div class="bg-[#2e5d26] h-1.5 rounded-full" style="width: @(100 - pctLeft)%"></div>
+                    </div>
+                    <div class="text-[10px] text-slate-500 flex justify-between">
+                        <span>@day.TicketsSold booked</span>
+                        <span>@pctLeft% left</span>
+                    </div>
+                </label>
+            }
+        }
+    </div>
+    <span asp-validation-for="FairDayId" class="text-xs text-rose-500 font-semibold block"></span>
+</div>
